@@ -1,7 +1,6 @@
 import 'dart:developer';
 import 'package:class_2026_2_3/features/auth/data_layer/sourse/auth_service.dart';
 import 'package:class_2026_2_3/features/cart/data_layar/models/cart_model.dart';
-import 'package:class_2026_2_3/features/product/data_layar/models/product_model.dart';
 import 'package:dio/dio.dart';
 
 class CartService {
@@ -12,11 +11,9 @@ class CartService {
   // add product
   Future<bool> store(
     int product_id,
-    // int product_variant_id,
     int quantity,
   ) async {
     try {
-      // String token = "778|FMD9FOFmSliKu5YtKJK4sviVVGE3keSy0mohWjtlf5f9f13b";
       String token = authService.box.read("token");
 
       Response response = await dio.post(

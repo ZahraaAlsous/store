@@ -133,12 +133,6 @@ class _CartPageState extends State<CartPage> {
 
                       ElevatedButton(
                         onPressed: () {
-                          // cartController.showTextFormFieldCoupon.value =
-                          //     !cartController.showTextFormFieldCoupon.value;
-                          // if (cartController.showTextFormFieldCoupon.value ==
-                          //     false) {
-                          //   cartController.couponReset();
-                          // }
                           cartController.showCouponInputAndReset();
                         },
                         child: Text("Coupon"),
@@ -149,19 +143,6 @@ class _CartPageState extends State<CartPage> {
               }
               return SizedBox();
             }),
-            // Obx(() =>
-            //   // if (cartController.inputCodeCopon != "")
-            //     Container(
-            //       alignment: Alignment.center,
-            //       width: MediaQuery.of(context).size.width,
-            //       height: 30,
-            //       decoration: BoxDecoration(color: ThemeColor.primaryColor),
-            //       child: Text(
-            //         cartController.totalAfterCopon.toString() + "\$",
-            //         style: TextStyle(color: ThemeColor.secondaryColor),
-            //       ),
-            //     )
-            // ),
             Obx(() {
               if (cartController.totalAfterCoupon.isNotEmpty &&
                   cartController.cartProducts.isNotEmpty) {
@@ -178,29 +159,30 @@ class _CartPageState extends State<CartPage> {
                   ),
                 );
               } else {
-                // return Text(cartController.couponMesaage.value);
                 return SizedBox();
               }
             }),
             Obx(() {
               if (cartController.showTextFormFieldCoupon.value) {
-                return SizedBox(
-                  width: MediaQuery.of(context).size.width * 0.75,
-                  child: TextFormField(
-                    keyboardType: TextInputType.text,
-                    textInputAction: TextInputAction.next,
-                    decoration: InputDecoration(
-                      border: OutlineInputBorder(),
-                      labelText: "Enter Coupon code",
-                      hintText: "Coupon code",
+                return Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: SizedBox(
+                    width: MediaQuery.of(context).size.width * 0.75,
+                    child: TextFormField(
+                      keyboardType: TextInputType.text,
+                      textInputAction: TextInputAction.next,
+                      decoration: InputDecoration(
+                        border: OutlineInputBorder(),
+                        labelText: "Enter Coupon code",
+                        hintText: "Coupon code",
+                      ),
+                      onFieldSubmitted: (value) {
+                        cartController.inputCodeCoupon.value = value;
+                        cartController.couponReset();
+                        cartController.findCoupon();
+                        log("coupon input");
+                      },
                     ),
-                    onFieldSubmitted: (value) {
-                      cartController.inputCodeCoupon.value = value;
-                      // cartController.totalPriceCopon();
-                      cartController.couponReset();
-                      cartController.findCoupon();
-                      log("coupon input");
-                    },
                   ),
                 );
               }
@@ -218,15 +200,6 @@ class _CartPageState extends State<CartPage> {
               }
               return SizedBox();
             }),
-
-            // ElevatedButton(
-            //   onPressed: () {
-            //     Navigator.of(
-            //       context,
-            //     ).push(MaterialPageRoute(builder: (context) => ProductPage()));
-            //   },
-            //   child: Text("go to Product"),
-            // ),
           ],
         ),
       ),

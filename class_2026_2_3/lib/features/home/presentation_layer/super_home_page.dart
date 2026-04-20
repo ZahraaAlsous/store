@@ -4,7 +4,6 @@ import 'package:class_2026_2_3/features/auth/presentation_layer/screens/login_pa
 import 'package:class_2026_2_3/features/cart/presentation_layer/screen/cart_page.dart';
 import 'package:class_2026_2_3/features/category/present/screens/category_page.dart';
 import 'package:class_2026_2_3/features/favorit/presentation/screens/favorit_page.dart';
-import 'package:class_2026_2_3/features/product/b_locic_layar/product_controller.dart';
 import 'package:class_2026_2_3/features/product/present/product_page.dart';
 import 'package:class_2026_2_3/features/profile/b_layer/user_controller.dart';
 import 'package:class_2026_2_3/features/profile/presentation_layar/profile_page.dart';
@@ -33,7 +32,7 @@ class _SuperHomePageState extends State<SuperHomePage> {
     ProfilePage(),
   ];
   List<String> pageTitle = [
-    "Categories",
+    "Home",
     "Favorite",
     "Cart",
     "Products",
@@ -42,7 +41,6 @@ class _SuperHomePageState extends State<SuperHomePage> {
 
   @override
   void initState() {
-    // TODO: implement initState
     userController.viewUser((e) {
       Get.snackbar("title", e);
     });
@@ -69,17 +67,12 @@ class _SuperHomePageState extends State<SuperHomePage> {
           setState(() {
             selectedIndex = value;
           });
-          // if (value == 1) {
-          //   productController.showFavorit((e) {
-          //     Get.snackbar("Message", e);
-          //   });
-          // }
         },
 
         destinations: [
           NavigationDestination(
-            icon: Icon(Icons.category, color: ThemeColor.primaryColor),
-            label: "Category",
+            icon: Icon(Icons.home, color: ThemeColor.primaryColor),
+            label: "Home",
           ),
           NavigationDestination(
             icon: Icon(Icons.favorite, color: ThemeColor.primaryColor),
@@ -95,7 +88,7 @@ class _SuperHomePageState extends State<SuperHomePage> {
           ),
           NavigationDestination(
             icon: Icon(Icons.person, color: ThemeColor.primaryColor),
-            label: "profile",
+            label: "Profile",
           ),
         ],
       ),

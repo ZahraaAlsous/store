@@ -24,7 +24,6 @@ class CartModel {
       id: json["id"],
       num: json["quantity"],
       product: product,
-      // totalPriceForItem: totalPriceForProduct(json["quantity"], product.price)
       totalPriceForItem: (product.price * json["quantity"]).toInt(),
     );
   }

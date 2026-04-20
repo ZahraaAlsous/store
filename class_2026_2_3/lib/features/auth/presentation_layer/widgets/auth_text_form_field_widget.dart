@@ -21,14 +21,19 @@ class AuthTextFormFieldWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextFormField(
-      autovalidateMode: AutovalidateMode.onUserInteraction,
-      keyboardType: keyboardType ?? TextInputType.text,
-      textInputAction: textInputAction ?? TextInputAction.next,
-      controller: controller,
-      decoration: InputDecoration(labelText: labelText,
-      hintText: hintText),
-      validator: validator,
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: TextFormField(
+        autovalidateMode: AutovalidateMode.onUserInteraction,
+        keyboardType: keyboardType ?? TextInputType.text,
+        textInputAction: textInputAction ?? TextInputAction.next,
+        controller: controller,
+        decoration: InputDecoration(labelText: labelText,
+        hintText: hintText,
+        
+        enabledBorder: OutlineInputBorder()),
+        validator: validator,
+      ),
     );
   }
 }

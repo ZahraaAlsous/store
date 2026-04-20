@@ -40,12 +40,7 @@ class AuthController extends GetxController {
       bool isSuccess = await authService.verify(userPhone.value, otp);
       log(userPhone.value);
       isLoading.value = false;
-      // if (isSuccess) {
       onSuccess();
-      // }
-      // else {
-
-      // }
       return isSuccess;
     } catch (e) {
       isLoading.value = false;

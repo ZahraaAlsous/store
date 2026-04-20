@@ -1,3 +1,4 @@
+import 'package:class_2026_2_3/core/theme.dart';
 import 'package:flutter/material.dart';
 
 class AuthElevatedButtonWidget extends StatelessWidget {
@@ -7,6 +8,9 @@ class AuthElevatedButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(onPressed: onPressed, child: Text(data));
+    return ElevatedButton(
+      onPressed: onPressed,
+      child: Text(data, style: TextStyle(color: ThemeColor.primaryColor)),
+    );
   }
 }

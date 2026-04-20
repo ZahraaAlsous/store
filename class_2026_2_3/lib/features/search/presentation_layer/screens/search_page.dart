@@ -1,45 +1,3 @@
-// import 'dart:developer';
-
-// import 'package:class_2026_2_3/features/product/b_locic_layar/product_controller.dart';
-// import 'package:flutter/material.dart';
-// import 'package:get/get.dart';
-
-// class SearchPage extends StatelessWidget {
-//   ProductController productController = Get.put(ProductController());
-//   SearchPage({super.key});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       body: Column(
-//         children: [
-//           TextFormField(
-//             textInputAction: TextInputAction.search,
-//             onFieldSubmitted: (value) {
-//               productController.inputSearch.value = value;
-//               log("search");
-//             },
-//             decoration: InputDecoration(
-//               hintText: "Search",
-//               suffixIcon: Icon(Icons.search),
-//             ),
-//           ),
-//           SizedBox(
-//             height: 200,
-//             child: Obx(
-//               () => ListView.builder(
-//                 itemCount: productController.searchProduct().length,
-//                 itemBuilder: (context, index) {
-//                   return Text(productController.searchProduct()[index].name);
-//                 },
-//               ),
-//             ),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }
 import 'dart:developer';
 
 import 'package:class_2026_2_3/common/widgets/app_card_product.dart';
@@ -133,17 +91,8 @@ class _SearchPageState extends State<SearchPage> {
               ],
             ),
 
-            // SizedBox(
-            //   height: 600,
-            //   child:
             Obx(
               () =>
-                  // ListView.builder(
-                  //   itemCount: productController.searchResults.length,
-                  //   itemBuilder: (context, index) {
-                  //     return Text(productController.searchResults[index].name);
-                  //   },
-                  // ),
                   GridView.builder(
                     shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),
@@ -154,134 +103,9 @@ class _SearchPageState extends State<SearchPage> {
                       childAspectRatio: 1,
                     ),
                     itemCount:
-                        // productController
-                        //     .selectCategory(
-                        //       productController.selectedCategoryId.value,
-                        //     )
-                        //     .length,
                         productController.searchResults.length,
-                    // productController.products.length,
                     itemBuilder: (context, index) {
                       return
-                      // Container(
-                      //   alignment: AlignmentGeometry.bottomCenter,
-                      //   decoration: BoxDecoration(
-                      //     image: DecorationImage(
-                      //       image: AssetImage(
-                      //         // productController
-                      //         //     .selectCategory(
-                      //         //       productController.selectedCategoryId.value,
-                      //         //     )[indexP]
-                      //         //     .img,
-                      //         // productController.isSort.value
-                      //         //     ?
-                      //         productController.searchResults[index].img,
-                      //         //     :
-                      //         // productController.products[indexP].img,
-                      //       ),
-                      //     ),
-                      //   ),
-                      //   child: Row(
-                      //     // crossAxisAlignment: CrossAxisAlignment.end,
-                      //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      //     children: [
-                      //       SizedBox(
-                      //         height: 50,
-                      //         child: Column(
-                      //           children: [
-                      //             Text(
-                      //               // productController
-                      //               //     .selectCategory(
-                      //               //       productController
-                      //               //           .selectedCategoryId
-                      //               //           .value,
-                      //               //     )[indexP]
-                      //               //     .name,
-                      //               // productController.isSort.value
-                      //               //     ?
-                      //               productController.searchResults[index].name,
-                      //               // : productController.products[indexP].name,
-                      //             ),
-                      //             Text(
-                      //               // productController
-                      //               //     .selectCategory(
-                      //               //       productController
-                      //               //           .selectedCategoryId
-                      //               //           .value,
-                      //               //     )[indexP]
-                      //               //     .price
-                      //               //     .toString(),
-                      //               // productController.isSort.value
-                      //               //     ?
-                      //               productController.searchResults[index].price
-                      //                   .toString(),
-                      //               // : productController.products[indexP].price.toString(),
-                      //             ),
-                      //             // Text(
-                      //             //   // productController
-                      //             //   //     .selectCategory(
-                      //             //   //       productController
-                      //             //   //           .selectedCategoryId
-                      //             //   //           .value,
-                      //             //   //     )[indexP]
-                      //             //   //     .category
-                      //             //   //     .name,
-                      //             //   productController.isSort.value
-                      //             //       ? productController
-                      //             //             .viewProducts()[indexP]
-                      //             //             .category
-                      //             //             .name
-                      //             //       : productController
-                      //             //             .products[indexP]
-                      //             //             .category
-                      //             //             .name,
-                      //             // ),
-                      //           ],
-                      //         ),
-                      //       ),
-                      //       IconButton(
-                      //         onPressed: () => cartController.addToCart(
-                      //           // productController.selectCategory(
-                      //           //   productController.selectedCategoryId.value,
-                      //           // )[indexP],
-                      //           // productController.isSort.value
-                      //           //     ?
-                      //           productController.searchResults[index],
-                      //           // : productController.products[indexP],
-                      //         ),
-                      //         icon: Icon(Icons.shopping_cart),
-                      //       ),
-                      //       Obx(
-                      //         () => IconButton(
-                      //           onPressed: () {
-                      //             productController.isFavYes(
-                      //               // productController.selectCategory(
-                      //               //   productController.selectedCategoryId.value,
-                      //               // )[indexP],
-                      //               // productController.isSort.value
-                      //               //     ?
-                      //               productController.searchResults[index],
-                      //               // : productController.products[indexP],
-                      //             );
-                      //           },
-                      //           icon: Icon(
-                      //             // productController
-                      //             // .selectCategory(
-                      //             //   productController
-                      //             //       .selectedCategoryId
-                      //             //       .value,
-                      //             // )[indexP]
-                      //             // .isFav
-                      //             productController.searchResults[index].isFav
-                      //                 // productController.products[indexP].isFav
-                      //                 ? Icons.favorite
-                      //                 : Icons.favorite_border,
-                      //           ),
-                      //         ),
-                      //       ),
-                      //     ],
-                      //   ),
-                      // );
                       AppCardProduct(
                         product: productController.searchResults[index],
                       );

@@ -12,38 +12,6 @@ class SearchController extends GetxController {
   RxString inputSearch = "".obs;
   RxList<ProductModel> searchResults = <ProductModel>[].obs;
 
-  // List<ProductModel> searchProduct() {
-  //   // if (inputSearch == null || inputSearch!.value.trim().isEmpty) {
-  //   //   return [];
-  //   // }
-  //   // return products.where((e) => e.name == inputSearch!.value.trim()).toList();
-  //   if (inputSearch.value.trim().isEmpty) {
-  //     return [];
-  //   }
-  //   List<ProductModel> productsSearch = products
-  //       .where((e) => e.name.contains(inputSearch.value.trim()))
-  //       .toList();
-  //   return productsSearch;
-  // }
-
-  // void searchProduct() {
-  //   if (inputSearch.value.trim().isEmpty) {
-  //     searchResults.value = [];
-  //   } else {
-  //     searchResults.value = products
-  //         .where((e) => e.name.contains(inputSearch.value.trim()))
-  //         .toList();
-  //       if (selectedCategoryIdSearch.value != null) {
-
-  //         searchResults.value = searchResults
-  //             .where((e) => e.category.id == selectedCategoryIdSearch.value)
-  //             .toList();
-
-  //         if(isSortSearch.value){
-  //           sortByPrice(searchResults);
-  //         }
-  //   }}
-  // }
   void searchProduct() {
     if (inputSearch.value.trim().isEmpty) {
       searchResults.value = [];

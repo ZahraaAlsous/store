@@ -15,11 +15,7 @@ class CartController extends GetxController {
     CouponModel(id: 2, type: "value", discount: 2000, code: "123"),
   ];
   RxString inputCodeCoupon = "".obs;
-  // RxInt totalAfterCopon = 0.obs;
-  // Rx<int?> totalAfterCopon = (null).obs;
-  //  RxInt totalAfterCopon = Rx<int?>(null);
   RxString totalAfterCoupon = "".obs;
-  // RxString couponMesaage = "".obs;
   RxBool showTextFormFieldCoupon = false.obs;
   RxBool isLoading = false.obs;
 
@@ -31,55 +27,6 @@ class CartController extends GetxController {
     });
   }
 
-  // void addToCart(
-  //   ProductModel product,
-  //   void Function() onSuccess,
-  //   void Function(String e) onError,
-  // ) async {
-  //   try {
-  //     // bool productExists = cartProducts.where((p) => p.product.id == product.id).isEmpty;
-  //     bool productExists = cartProducts.any((item) => item.product.id == product.id);
-  //     if (cartProducts.isEmpty ||
-  //         cartProducts.where((p) => p.product.id == product.id).isEmpty) {
-  //       CartModel cart = CartModel(
-  //         num: 1,
-  //         product: product,
-  //         totalPriceForItem: product.price,
-  //       );
-  //       cartProducts.add(cart);
-  //       cartProducts.refresh();
-  //       // down new
-  //       // edit category paramitars
-  //       await cartService.store(
-  //         cart.product.id,
-  //         cart.product.category.id,
-  //         cart.num,
-  //       );
-  //     } else {
-  //       cartProducts.firstWhere((e) => e.product.id == product.id).num++;
-  //       cartProducts
-  //               .firstWhere((e) => e.product.id == product.id)
-  //               .totalPriceForItem =
-  //           cartProducts.firstWhere((e) => e.product.id == product.id).num *
-  //           product.price;
-  //       cartProducts.refresh();
-  //       // down new
-  //       // edit category paramitars
-  //       await cartService.store(
-  //         cart.product.id,
-  //         cart.product.category.id,
-  //         cart.num,
-  //       );
-  //     }
-
-  //     if (inputCodeCoupon != "") {
-  //       totalPriceAfterDiscount();
-  //     }
-  //     onSuccess();
-  //   } catch (e) {
-  //     onError(e.toString());
-  //   }
-  // }
 
   void addToCart(
     ProductModel product,
@@ -99,11 +46,8 @@ class CartController extends GetxController {
         );
         cartProducts.add(newCart);
         cartProducts.refresh();
-        // down new
-        // edit category paramitars
         await cartService.store(
           newCart.product.id,
-          // newCart.product.category.id,
           newCart.num,
         );
       } else {
@@ -154,16 +98,8 @@ class CartController extends GetxController {
     }
   }
 
-  // void lessToCart(ProductModel product) async{
-  //   CartModel cart = cartProducts.firstWhere((e) => e.product.id == product.id);
-  //   cart.num--;
-  //    await cartService.store(cart.product.id, cart.num);
-  //    cartProducts.refresh();
-  // }
 
   void cleanCart() {
-    // total = 0;
-    // totalAfterCopon.value = 0;
     cartProducts.clear();
     cartProducts.refresh();
     couponReset();
@@ -177,45 +113,6 @@ class CartController extends GetxController {
     return total;
   }
 
-  // int totalPriceCopon() {
-  //   // CoponModel? copon;
-  //   String type = "";
-  //   int descount = 0;
-  //   // log(inputCodeCopon.value);
-  //   for (var element in copons) {
-  //     if (element.code == inputCodeCopon.value) {
-  //       // copon = element;
-  //       type = element.type;
-  //       descount = element.descount.toInt();
-  //       break;
-  //     }
-  //   }
-  //   if (inputCodeCopon.value.trim().isNotEmpty && type == "") {
-  //     totalAfterCopon.value = totalPrice();
-  //     Get.snackbar(
-  //       "كوبون غير صالح",
-  //       "كود الخصم غير صحيح",
-  //       snackPosition: SnackPosition.BOTTOM,
-  //       backgroundColor: Colors.red,
-  //       colorText: Colors.white,
-  //     );
-  //     return totalAfterCopon.value;
-  //   }
-  //   log("descount " + descount.toString());
-  //   log("type " + type);
-
-  //   if (type == "value") {
-  //     // totalAfterCopon = totalPrice() - copon.descount.toInt();
-  //     totalAfterCopon.value = totalPrice() - descount.toInt();
-  //   } else {
-  //     totalAfterCopon.value =
-  //         // totalPrice() - (totalPrice() * copon.descount.toInt() / 100).toInt();
-  //         totalPrice() - (totalPrice() * descount.toInt() / 100).toInt();
-  //   }
-
-  //   return totalAfterCopon.value;
-  // }
-
   CouponModel? foundCoupon;
   void findCoupon() {
     for (var element in coupons) {
@@ -224,7 +121,6 @@ class CartController extends GetxController {
       }
     }
     if (foundCoupon == null) {
-      // couponMesaage.value = "Not valid code";
 
       Get.snackbar(
         "message",
@@ -246,9 +142,6 @@ class CartController extends GetxController {
   }
 
   void discountValue() {
-    // if (totalAfterCopon.value[0] == "-") {
-    //   totalAfterCopon.value = "0";
-    // }
     if (totalPrice() > foundCoupon!.discount) {
       totalAfterCoupon.value = (totalPrice() - foundCoupon!.discount.toInt())
           .toString();
@@ -266,7 +159,6 @@ class CartController extends GetxController {
 
   void discountPercent() {
     totalAfterCoupon.value =
-        // totalPrice() - (totalPrice() * foundCoupon.descount.toInt() / 100)
         (totalPrice() -
                 (totalPrice() * foundCoupon!.discount.toInt() / 100).toInt())
             .toString();
@@ -291,8 +183,11 @@ class CartController extends GetxController {
 
   Future<void> AllProductsInCart(void Function(String e) onError) async {
     isLoading.value = true;
+    List<CartModel> products =[];
     try {
-      cartProducts.value = await cartService.AllProductsInCart();
+      products = await cartService.AllProductsInCart();
+      cartProducts.value = products.where((e) => e.num > 0).toList();
+
       isLoading.value = false;
     } catch (e) {
       onError(e.toString());

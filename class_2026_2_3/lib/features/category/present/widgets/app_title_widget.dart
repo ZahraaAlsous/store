@@ -44,10 +44,6 @@ class AppTitleWidget extends StatelessWidget {
             if (seeIcon)
               IconButton(
                 onPressed: () {
-                  // productController.isSort.value =
-                  //     !productController.isSort.value;
-                  // productController.isSort.value =
-                  //     !productController.isSort.value;
                   productController.getProducts(order: "asc", order_by: "price");
                   log("sort");
                 },

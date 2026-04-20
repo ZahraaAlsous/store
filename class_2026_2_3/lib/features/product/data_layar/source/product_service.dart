@@ -29,7 +29,6 @@ class ProductService {
         },
       );
       if (response.statusCode == 200) {
-        // log(response.data["data"].toString());
         log("============================= get products done");
         log(
           "============================= get products filter category id $categoryId",

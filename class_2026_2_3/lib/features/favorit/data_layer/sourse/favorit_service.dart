@@ -4,7 +4,6 @@ import 'package:dio/dio.dart';
 import 'package:get_storage/get_storage.dart';
 
 class FavoriteService {
-  // final AuthService authService = AuthService();
   final box = GetStorage();
   Dio dio = Dio();
   String path = "https://training.tamkeen-dev.com/herafi/public/api/favorite";

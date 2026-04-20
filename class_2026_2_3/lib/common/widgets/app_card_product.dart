@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class AppCardProduct extends StatelessWidget {
-  // int indexP;
   ProductModel product;
   ProductController productController = Get.put(ProductController());
   CartController cartController = Get.put(CartController());
@@ -55,12 +54,6 @@ class AppCardProduct extends StatelessWidget {
 
               Row(
                 children: [
-                  // IconButton(
-                  //   onPressed: () => cartController.addToCart(
-                  //     productController.viewProducts()[indexP],
-                  //   ),
-                  //   icon: Icon(Icons.shopping_cart),
-                  // ),
                   AppIconButton(
                     icon: Icons.shopping_cart,
                     onPressed: () {
@@ -76,37 +69,16 @@ class AppCardProduct extends StatelessWidget {
                     },
                   ),
 
-                  // Obx(
-                  //   () =>
                   AppIconButton(
                     icon: product.isFav
                         ? Icons.favorite
                         : Icons.favorite_border,
                     onPressed: () {
-                      // old before api
-                      // productController.isFavYes(
-                      //   product,
-                      // );
-
                       productController.Favorite(product, (e) {
                         Get.snackbar("Message", e);
                       });
                     },
                   ),
-
-                  //  IconButton(
-                  //   onPressed: () {
-                  //     productController.isFavYes(
-                  //       productController.viewProducts()[indexP],
-                  //     );
-                  //   },
-                  //   icon: Icon(
-                  //     productController.viewProducts()[indexP].isFav
-                  //         ? Icons.favorite
-                  //         : Icons.favorite_border,
-                  //   ),
-                  // ),
-                  // ),
                 ],
               ),
             ],

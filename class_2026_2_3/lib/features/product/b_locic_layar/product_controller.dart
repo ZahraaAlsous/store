@@ -6,224 +6,6 @@ import 'package:get/get.dart';
 
 class ProductController extends GetxController {
   FavoriteService favoriteService = FavoriteService();
-  // RxList<ProductModel> products = <ProductModel>[
-  //   ProductModel(
-  //     id: 1,
-  //     name: "Apple",
-  //     price: 1000,
-  //     category: CategoryModel(id: 2, name: "Food"),
-  //     img: "assets/images/Apple.jfif",
-  //     isFav: false,
-  //   ),
-  //   ProductModel(
-  //     id: 2,
-  //     name: "Banana",
-  //     price: 500,
-  //     category: CategoryModel(id: 2, name: "Food"),
-  //     img: "assets/images/Banana.jfif",
-  //     isFav: false,
-  //   ),
-
-  //   ProductModel(
-  //     id: 3,
-  //     name: "Strawberry",
-  //     price: 500,
-  //     category: CategoryModel(id: 2, name: "Food"),
-  //     img: "assets/images/Strawberry.jpg",
-  //     isFav: false,
-  //   ),
-  //   ProductModel(
-  //     id: 4,
-  //     name: "Headphone",
-  //     price: 500,
-  //     category: CategoryModel(id: 1, name: "Elect"),
-  //     img: "assets/images/elc1.jpg",
-  //     isFav: false,
-  //   ),
-  //   ProductModel(
-  //     id: 5,
-  //     name: "Avocado",
-  //     price: 5000,
-  //     category: CategoryModel(id: 2, name: "Food"),
-  //     img: "assets/images/Avocado.jfif",
-  //     isFav: false,
-  //   ),
-  //   ProductModel(
-  //     id: 6,
-  //     name: "Watermelon",
-  //     price: 2000,
-  //     category: CategoryModel(id: 2, name: "Food"),
-  //     img: "assets/images/water.jpg",
-  //     isFav: false,
-  //   ),
-  //   ProductModel(
-  //     id: 7,
-  //     name: "Headphone girl",
-  //     price: 500,
-  //     category: CategoryModel(id: 1, name: "Elect"),
-  //     img: "assets/images/elc2.jpg",
-  //     isFav: false,
-  //   ),
-  //   ProductModel(
-  //     id: 8,
-  //     name: "Pineapple",
-  //     price: 8888,
-  //     category: CategoryModel(id: 2, name: "Food"),
-  //     img: "assets/images/Pineapple.jfif",
-  //     isFav: false,
-  //   ),
-  //   ProductModel(
-  //     id: 9,
-  //     name: "Watch man",
-  //     price: 3000,
-  //     category: CategoryModel(id: 3, name: "watch"),
-  //     img: "assets/images/watch1.jpg",
-  //     isFav: false,
-  //   ),
-  //   ProductModel(
-  //     id: 10,
-  //     name: "Watch woman",
-  //     price: 10000,
-  //     category: CategoryModel(id: 3, name: "watch"),
-  //     img: "assets/images/watch.jpg",
-  //     isFav: false,
-  //   ),
-  //   ProductModel(
-  //     id: 11,
-  //     name: "Watch woman",
-  //     price: 2000,
-  //     category: CategoryModel(id: 3, name: "watch"),
-  //     img: "assets/images/watch3.jpg",
-  //     isFav: false,
-  //   ),
-  //   ProductModel(
-  //     id: 12,
-  //     name: "Watch girl",
-  //     price: 2000,
-  //     category: CategoryModel(id: 3, name: "watch"),
-  //     img: "assets/images/watch4.jpg",
-  //     isFav: false,
-  //   ),
-
-  //   ProductModel(
-  //     id: 13,
-  //     name: "Grapes",
-  //     price: 2000,
-  //     category: CategoryModel(id: 2, name: "Food"),
-  //     img: "assets/images/Grapes.jfif",
-  //     isFav: false,
-  //   ),
-  // ].obs;
-
-  // RxList<ProductModel> products = <ProductModel>[
-  //   ProductModel(
-  //     id: 1,
-  //     name: "Apple",
-  //     price: 1000,
-  //     category: CategoryModel(id: 1, name: "Elect"),
-  //     img: "assets/images/Apple.jfif",
-  //     isFav: false,
-  //   ),
-  //   ProductModel(
-  //     id: 2,
-  //     name: "Banana",
-  //     price: 500,
-  //     category: CategoryModel(id: 4, name: "watch2"),
-  //     img: "assets/images/Banana.jfif",
-  //     isFav: false,
-  //   ),
-
-  //   ProductModel(
-  //     id: 3,
-  //     name: "Strawberry",
-  //     price: 500,
-  //     category: CategoryModel(id: 4, name: "watch2"),
-  //     img: "assets/images/Strawberry.jpg",
-  //     isFav: false,
-  //   ),
-  //   ProductModel(
-  //     id: 4,
-  //     name: "Headphone",
-  //     price: 500,
-  //     category: CategoryModel(id: 2, name: "Food"),
-  //     img: "assets/images/elc1.jpg",
-  //     isFav: false,
-  //   ),
-  //   ProductModel(
-  //     id: 5,
-  //     name: "Avocado",
-  //     price: 5000,
-  //     category: CategoryModel(id: 3, name: "watch"),
-  //     img: "assets/images/Avocado.jfif",
-  //     isFav: false,
-  //   ),
-  //   ProductModel(
-  //     id: 6,
-  //     name: "Watermelon",
-  //     price: 2000,
-  //     category: CategoryModel(id: 2, name: "Food"),
-  //     img: "assets/images/water.jpg",
-  //     isFav: false,
-  //   ),
-  //   ProductModel(
-  //     id: 7,
-  //     name: "Headphone girl",
-  //     price: 500,
-  //     category: CategoryModel(id: 1, name: "Elect"),
-  //     img: "assets/images/elc2.jpg",
-  //     isFav: false,
-  //   ),
-  //   ProductModel(
-  //     id: 8,
-  //     name: "Pineapple",
-  //     price: 8888,
-  //     category: CategoryModel(id: 2, name: "Food"),
-  //     img: "assets/images/Pineapple.jfif",
-  //     isFav: false,
-  //   ),
-  //   ProductModel(
-  //     id: 9,
-  //     name: "Watch man",
-  //     price: 3000,
-  //     category: CategoryModel(id: 3, name: "watch"),
-  //     img: "assets/images/watch1.jpg",
-  //     isFav: false,
-  //   ),
-  //   ProductModel(
-  //     id: 10,
-  //     name: "Watch woman",
-  //     price: 10000,
-  //     category: CategoryModel(id: 3, name: "watch"),
-  //     img: "assets/images/watch.jpg",
-  //     isFav: false,
-  //   ),
-  //   ProductModel(
-  //     id: 11,
-  //     name: "Watch woman",
-  //     price: 2000,
-  //     category: CategoryModel(id: 3, name: "watch"),
-  //     img: "assets/images/watch3.jpg",
-  //     isFav: false,
-  //   ),
-  //   ProductModel(
-  //     id: 12,
-  //     name: "Watch girl",
-  //     price: 2000,
-  //     category: CategoryModel(id: 3, name: "watch"),
-  //     img: "assets/images/watch4.jpg",
-  //     isFav: false,
-  //   ),
-
-  //   ProductModel(
-  //     id: 13,
-  //     name: "Grapes",
-  //     price: 2000,
-  //     category: CategoryModel(id: 2, name: "Food"),
-  //     img: "assets/images/Grapes.jfif",
-  //     isFav: false,
-  //   ),
-  // ].obs;
-
   RxList<ProductModel> products = <ProductModel>[].obs;
   RxList<ProductModel> favorits = <ProductModel>[].obs;
 
@@ -243,13 +25,6 @@ class ProductController extends GetxController {
   Rx<int?> minPriceFilter = Rx<int?>(null);
   Rx<int?> maxPriceFilter = Rx<int?>(null);
 
-  // old before api
-  // void isFavYes(ProductModel product) {
-  //   product.isFav = !product.isFav;
-  //   log("message");
-  //   products.refresh();
-  // }
-
   Future<void> applyFilters() async {
     await getProducts(
       categoryId: filterCategoryId.value,
@@ -263,7 +38,6 @@ class ProductController extends GetxController {
 
   RxBool isLoading = false.obs;
 
-  // Future<void> getProducts(int? categoryId, void Function(String e) onError) async {
   Future<void> getProducts({
     int? categoryId,
     String? name,
@@ -296,14 +70,11 @@ class ProductController extends GetxController {
 
   void Favorite(ProductModel product, void Function(String e) onError) {
     if (product.isFav) {
-      // edit
-      // Get.snackbar("title", "delete Favorit");
       deleteFavorite(product.id, onError);
       product.isFav = !product.isFav;
       products.refresh();
     } else {
       isFavorite(product.id, onError);
-      // edit
       product.isFav = !product.isFav;
       products.refresh();
     }
@@ -371,29 +142,6 @@ class ProductController extends GetxController {
 
     return result;
   }
-
-  // void searchProduct() {
-  //   if (inputSearch.value.trim().isEmpty) {
-  //     searchResults.value = [];
-  //   } else {
-  //     searchResults.value = products
-  //         .where(
-  //           (e) => e.name!.toLowerCase().contains(
-  //             inputSearch.value.trim().toLowerCase(),
-  //           ),
-  //         )
-  //         .toList();
-  //     if (selectedCategoryIdSearch.value != null) {
-  //       searchResults.value = selectCategory(
-  //         selectedCategoryIdSearch.value,
-  //         searchResults,
-  //       );
-  //     }
-  //     if (isSortSearch.value) {
-  //       sortByPrice(searchResults);
-  //     }
-  //   }
-  // }
 
   void searchProduct() {
     List<ProductModel> result = List.from(products);

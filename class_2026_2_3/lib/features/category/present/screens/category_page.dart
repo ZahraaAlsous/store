@@ -38,34 +38,6 @@ class _CategoryPageState extends State<CategoryPage> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            //.......... Search
-            // Padding(
-            //   padding: const EdgeInsets.all(8.0),
-            //   child: SizedBox(
-            //     width: MediaQuery.of(context).size.width * 0.90,
-            //     child: TextFormField(
-            //       onTap: () {
-            //         productController.clearSearchResults();
-            //         // productController.searchProduct().clear();
-            //         Navigator.of(context).push(
-            //           MaterialPageRoute(builder: (context) => SearchPage()),
-            //         );
-            //       },
-            //       readOnly: true,
-            //       textInputAction: TextInputAction.search,
-            //       onFieldSubmitted: (value) {
-            //         productController.inputSearch.value = value;
-            //         log("search");
-
-            //       },
-            //       decoration: InputDecoration(
-            //         border: OutlineInputBorder(),
-            //         hintText: "Search",
-            //         suffixIcon: Icon(Icons.search),
-            //       ),
-            //     ),
-            //   ),
-            // ),
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: SizedBox(
@@ -75,9 +47,6 @@ class _CategoryPageState extends State<CategoryPage> {
                   textInputAction: TextInputAction.search,
 
                   onFieldSubmitted: (value) {
-                    // productController.inputSearch.value = value;
-                    // productController.searchProduct();
-                    // productController.getProducts(name: value.trim());
                     productController.filterSearch.value = value.trim();
                     productController.applyFilters();
                     log("search");
@@ -91,22 +60,6 @@ class _CategoryPageState extends State<CategoryPage> {
               ),
             ),
 
-            // SizedBox(
-            //   height: 200,
-            //   child:
-            //   Obx(
-            //     () =>
-            //     ListView.builder(
-            //       itemCount: productController.searchProduct().length,
-            //       itemBuilder: (context, index) {
-            //         return Text(
-            //           productController.searchProduct()[index].name,
-            //         );
-            //       },
-            //     ),
-            //   ),
-            // ),
-
             // ............ Categories
             AppTitleWidget(title: "Categories", seeIcon: false),
 
@@ -119,10 +72,10 @@ class _CategoryPageState extends State<CategoryPage> {
                     SizedBox(
                       height: 80,
                       child: CardCategoryWidget(
+                        isAsseets: true,
                         categoryImg: "assets/images/all.png",
                         categoryName: "All",
                         onTap: () {
-                          // productController.selectedCategoryId.value = null;
                           productController.filterCategoryId.value = null;
                           productController.applyFilters();
                         },
@@ -138,17 +91,13 @@ class _CategoryPageState extends State<CategoryPage> {
                         itemCount: categoryController.categories.length,
                         itemBuilder: (context, index) {
                           return CardCategoryWidget(
+                            isAsseets: false,
                             categoryImg:
                                 categoryController.categories[index].img!,
                             categoryName:
                                 categoryController.categories[index].name,
 
                             onTap: () {
-                              // productController.selectedCategoryId?.value =
-                              //     categoryController.categories[index].id;
-                              // productController.getProducts(
-                              //   categoryId: categoryController.categories[index].id
-                              // );
                               productController.filterCategoryId.value =
                                   categoryController.categories[index].id;
                               productController.applyFilters();
@@ -292,15 +241,7 @@ class _CategoryPageState extends State<CategoryPage> {
                   childAspectRatio: 1,
                 ),
                 itemCount:
-                    // productController
-                    //     .selectCategory(
-                    //       productController.selectedCategoryId.value,
-                    //     )
-                    //     .length,
-                    // productController.viewProducts().length,
                     productController.products.length,
-                // productController.searchResults.length,
-                // productController.products.length,
                 itemBuilder: (context, indexP) {
                   return AppCardProduct(
                     product: productController.products[indexP],

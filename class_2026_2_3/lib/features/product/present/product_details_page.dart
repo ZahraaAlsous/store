@@ -39,7 +39,6 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Image.network(product.img),
-            // Text(product.description!),
             Text("Description : "),
             product.description != null
             ?Text(product.description!) : SizedBox(),

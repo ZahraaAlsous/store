@@ -17,16 +17,12 @@ class AuthService {
 
       return response.statusCode == 200;
     } on DioException catch (e) {
-      // log(e.toString());
-      // log(e.response.toString());
-      // log(e.response!.data["message"].toString());
       if (e.type == DioExceptionType.connectionTimeout ||
           e.type == DioExceptionType.connectionError) {
         throw "Connection failed: Please check your internet";
       }
 
       throw e.response!.data["message"].toString();
-      return false;
     }
   }
 
@@ -37,8 +33,6 @@ class AuthService {
         data: {"phone": phone, "otp": otp},
         options: Options(headers: {"Accept": "application/json"}),
       );
-      //  List jsonResponse = json.decode(response.data);
-      //  final data = jsonDecode(response.data);
       log(response.data.toString());
       log("==========================" + response.data.runtimeType.toString());
       log(response.data["data"].runtimeType.toString());
@@ -56,7 +50,6 @@ class AuthService {
       log(e.response.toString());
       log(e.response!.data["message"].toString());
       throw e.response!.data["message"];
-      return false;
     }
   }
 
@@ -73,7 +66,6 @@ class AuthService {
       log(e.response.toString());
       log(e.response!.data["message"].toString());
       throw e.response!.data["message"];
-      return false;
     }
   }
 

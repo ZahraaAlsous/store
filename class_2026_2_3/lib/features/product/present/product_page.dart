@@ -24,9 +24,6 @@ class _ProductPageState extends State<ProductPage> {
 
   @override
   void initState() {
-    // productController.getProducts((e) {
-    //   Get.snackbar("message", e);
-    // });
     productController.getProducts();
     super.initState();
     
@@ -41,8 +38,6 @@ class _ProductPageState extends State<ProductPage> {
               children: [
                 IconButton(
                   onPressed: () {
-                    // productController.isSort.value =
-                    //     !productController.isSort.value;
                     productController.isSort.value =
                         !productController.isSort.value;
                     productController.viewProducts();
@@ -55,7 +50,6 @@ class _ProductPageState extends State<ProductPage> {
                 Obx(
                   () => DropdownButton(
                     value: productController.selectedCategoryIdSearch.value,
-                    // hint: Text("Select Category"),
                     items: [
                       DropdownMenuItem(
                         value: null,
@@ -90,61 +84,9 @@ class _ProductPageState extends State<ProductPage> {
                     crossAxisSpacing: 2,
                     childAspectRatio: 1,
                   ),
-                  // itemCount: productController.viewProducts().length,
                   itemCount: productController.products.length,
                   itemBuilder: (context, indexP) {
                     return
-                    // Container(
-                    //   alignment: AlignmentGeometry.bottomCenter,
-                    //   decoration: BoxDecoration(
-                    //     image: DecorationImage(
-                    //       image: AssetImage(
-                    //         productController.products[indexP].img,
-                    //       ),
-                    //     ),
-                    //   ),
-                    //   child: Row(
-                    //     // crossAxisAlignment: CrossAxisAlignment.end,
-                    //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    //     children: [
-                    //       SizedBox(
-                    //         height: 50,
-                    //         child: Column(
-                    //           children: [
-                    //             Text(productController.products[indexP].name),
-                    //             Text(
-                    //               productController
-                    //                   .products[indexP]
-                    //                   .category
-                    //                   .name,
-                    //             ),
-                    //           ],
-                    //         ),
-                    //       ),
-                    //       IconButton(
-                    //         onPressed: () => cartController.addToCart(
-                    //           productController.products[indexP],
-                    //         ),
-                    //         icon: Icon(Icons.shopping_cart),
-                    //       ),
-                    //       Obx(
-                    //         () => IconButton(
-                    //           onPressed: () {
-                    //             productController.isFavYes(
-                    //               productController.products[indexP],
-                    //             );
-                    //           },
-                    //           icon: Icon(
-                    //             productController.products[indexP].isFav
-                    //                 ? Icons.favorite
-                    //                 : Icons.favorite_border,
-                    //           ),
-                    //         ),
-                    //       ),
-                    //     ],
-                    //   ),
-                    // );
-                    // AppCardProduct(product: productController.viewProducts()[indexP],);
                     AppCardProduct(product: productController.products[indexP]);
                   },
                 );

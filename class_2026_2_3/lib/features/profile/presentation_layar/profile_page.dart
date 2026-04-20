@@ -13,7 +13,7 @@ class ProfilePage extends StatefulWidget {
 }
 
 class _ProfilePageState extends State<ProfilePage> {
-          File? selectedImage; // 👈 لتخزين الصورة المختارة
+          File? selectedImage; 
 
   final UserController userController = Get.put(UserController());
   final _formKey = GlobalKey<FormState>();
@@ -76,15 +76,6 @@ class _ProfilePageState extends State<ProfilePage> {
             key: _formKey,
             child: Column(
               children: [
-                // CircleAvatar(
-                //   radius: 60,
-                //   backgroundImage: user.img!.isNotEmpty
-                //       ? NetworkImage(user.img!)
-                //       : null,
-                //   child: user.img!.isEmpty
-                //       ? const Icon(Icons.person, size: 60)
-                //       : null,
-                // ),
                 
                 Stack(
                   children: [
@@ -125,8 +116,6 @@ class _ProfilePageState extends State<ProfilePage> {
                   textAlign: TextAlign.center,
                   decoration: InputDecoration(border: InputBorder.none),
                   style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-                  // initialValue: user.name,
-                  // initialValue: nameController.text,
                 ),
                 const SizedBox(height: 10),
 
@@ -136,7 +125,6 @@ class _ProfilePageState extends State<ProfilePage> {
                     prefixIcon: Icon(Icons.email),
                     border: InputBorder.none,
                   ),
-                  // initialValue: user.email,
                 ),
 
                 TextFormField(
@@ -145,7 +133,6 @@ class _ProfilePageState extends State<ProfilePage> {
                     prefixIcon: Icon(Icons.phone),
                     border: InputBorder.none,
                   ),
-                  // initialValue: user.phone,
                 ),
 
                 const SizedBox(height: 30),

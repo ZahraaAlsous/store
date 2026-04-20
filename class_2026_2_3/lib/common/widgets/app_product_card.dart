@@ -56,8 +56,6 @@ class AppProductCard extends StatelessWidget {
           Obx(
             () => IconButton(
               onPressed: () {
-                // old before api
-                // productController.isFavYes(product.value);
                 productController.Favorite(product.value, (e) {
                   Get.snackbar("Message", e);
                 });

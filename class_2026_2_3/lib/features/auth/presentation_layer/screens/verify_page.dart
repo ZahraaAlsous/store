@@ -1,78 +1,3 @@
-// import 'package:class_2026_2_3/features/auth/b_logic_layer/auth_controller.dart';
-// import 'package:class_2026_2_3/features/home/presentation_layer/super_home_page.dart';
-// import 'package:flutter/material.dart';
-// import 'package:get/get.dart';
-// import 'package:get/get_core/get_core.dart';
-
-// class VerifyPage extends StatelessWidget {
-//   TextEditingController phoneNumber = TextEditingController();
-//   TextEditingController otp = TextEditingController();
-//   AuthController authController = Get.put(AuthController());
-//   VerifyPage({super.key});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       body: Column(
-//         children: [
-//           TextFormField(
-//             controller: phoneNumber,
-//             keyboardType: TextInputType.text,
-//             textInputAction: TextInputAction.done,
-//             //   onFieldSubmitted: (value) {
-//             //     // authController.login(value);
-//             //     phoneNumber.text = value;
-//             //   },
-//           ),
-//           TextFormField(
-//             controller: otp,
-//             keyboardType: TextInputType.text,
-//             textInputAction: TextInputAction.done,
-//           ),
-
-//           // Obx((){
-//           //   if(authController.isGoToHome.value){
-//           //   return Get.g
-//           // }
-//           // })
-//           Obx(() {
-//             if (authController.isLoading.value) {
-//               return CircularProgressIndicator();
-//             } else {
-//               return ElevatedButton(
-//                 onPressed: () async {
-//                   // goToHome =
-//                   bool isSuccess = await authController.verify(
-//                     phoneNumber.text,
-//                     otp.text,
-//                   );
-//                   if (isSuccess) {
-//                     Get.to(SuperHomePage());
-//                   } else {
-//                     Get.snackbar(
-//                       'خطأ',
-//                        'فشل تسجيل الدخول. تأكد من رقم الهاتف او ال otp',
-//                       backgroundColor: Colors.red,
-//                       colorText: Colors.white,
-//                       snackPosition: SnackPosition.TOP,
-//                     );
-//                   }
-
-//                   // goToHome =
-//                   // authController.login(phone!);
-//                 },
-//                 child: Text("Submit"),
-//               );
-
-//               // return Text("noooo");
-//             }
-//           }),
-//         ],
-//       ),
-//     );
-//   }
-// }
-
 import 'package:class_2026_2_3/core/theme.dart';
 import 'package:class_2026_2_3/features/auth/b_logic_layer/auth_controller.dart';
 import 'package:class_2026_2_3/features/auth/presentation_layer/widgets/auth_text_button_widget.dart';
@@ -105,11 +30,6 @@ class VerifyPage extends StatelessWidget {
         borderRadius: BorderRadius.circular(5),
       ),
     );
-
-    // final focusedPinTheme = defaultPinTheme.copyDecorationWith(
-    //   border: Border.all(color: Color(0xffC4C4C4).withOpacity(0.2)),
-    //   borderRadius: BorderRadius.circular(5),
-    // );
 
     final submittedPinTheme = defaultPinTheme.copyWith(
       decoration: defaultPinTheme.decoration!.copyWith(

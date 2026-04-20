@@ -21,7 +21,20 @@ class SplashPage extends StatelessWidget {
         child: Container(
           width: 100,
           height: 100,
-          color: ThemeColor.primaryColor,
+          decoration: BoxDecoration(
+            color: ThemeColor.primaryColor,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Center(
+            child: Text(
+              "Welcome",
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
         ),
       ),
     );

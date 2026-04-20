@@ -34,40 +34,6 @@ class UserService {
     }
   }
 
-  // Future<bool> updateUser({
-  //   String? email,
-  //   String? name,
-  //   String? phone,
-  //   String? image,
-  // }) async {
-  //   String token = box.read("token");
-
-  //   try {
-  //     Response response = await dio.post(
-  //       "https://training.tamkeen-dev.com/herafi/public/api/customer",
-  //       data: {
-  //         if (email != null) "email": email,
-  //         if (name != null) "name": name,
-  //         if (phone != null) "phone": phone,
-  //       },
-  //       options: Options(
-  //         headers: {
-  //           'Authorization': 'Bearer $token',
-  //           "Accept": "application/json",
-  //         },
-  //       ),
-  //     );
-  //     log("==========================================update profile OK");
-
-  //     return response.statusCode == 200;
-  //   } on DioException catch (e) {
-  //     log( e.response!.data["message"]);
-  //     log("==========================================update profile ERROR");
-
-  //     throw e.response!.data["message"];
-  //   }
-  // }
-
   Future<bool> updateUser(Map<String, dynamic> updatedFields) async {
     String token = box.read("token");
 

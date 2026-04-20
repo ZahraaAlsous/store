@@ -1,4 +1,6 @@
+import 'package:class_2026_2_3/core/theme.dart';
 import 'package:class_2026_2_3/features/auth/b_logic_layer/auth_controller.dart';
+import 'package:class_2026_2_3/features/auth/presentation_layer/screens/login_page.dart';
 import 'package:class_2026_2_3/features/auth/presentation_layer/widgets/auth_elevated_button_widget.dart';
 import 'package:class_2026_2_3/features/auth/presentation_layer/widgets/auth_text_form_field_widget.dart';
 import 'package:class_2026_2_3/features/home/presentation_layer/super_home_page.dart';
@@ -20,7 +22,16 @@ class RegisterPage extends StatelessWidget {
       body: Form(
         key: _formKey,
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            Text(
+              "Register",
+              style: TextStyle(
+                fontSize: 30,
+                fontWeight: FontWeight.bold,
+                color: ThemeColor.primaryColor,
+              ),
+            ),
             AuthTextFormFieldWidget(
               labelText: "Name",
               hintText: "Enter your full name",
@@ -69,23 +80,37 @@ class RegisterPage extends StatelessWidget {
               },
             ),
 
-            AuthElevatedButtonWidget(
-              data: "Register",
-              onPressed: () {
-                if (_formKey.currentState!.validate()) {
-                  authController.register(
-                    nameController.text,
-                    emailController.text,
-                    PhoneController.text,
-                    () {
-                      Get.offAll(SuperHomePage());
-                    },
-                    (e) {
-                      Get.snackbar("Message", e);
-                    },
-                  );
-                }
-              },
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                AuthElevatedButtonWidget(
+                  data: "Register",
+                  onPressed: () {
+                    if (_formKey.currentState!.validate()) {
+                      authController.register(
+                        nameController.text,
+                        emailController.text,
+                        PhoneController.text,
+                        () {
+                          Get.offAll(SuperHomePage());
+                        },
+                        (e) {
+                          Get.snackbar("Message", e);
+                        },
+                      );
+                    }
+                  },
+                ),
+                TextButton(
+                  onPressed: () {
+                    Get.to(LoginPage());
+                  },
+                  child: Text(
+                    "Login",
+                    style: TextStyle(color: ThemeColor.primaryColor),
+                  ),
+                ),
+              ],
             ),
           ],
         ),
